@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEDUC-PI — Secretaria de Educação do Piauí</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="topbar__left">
+      <a href="#" class="topbar__ouvidoria">Ouvidoria</a>
+    </div>
+    <div class="topbar__center">
+      <a href="#" class="social-icon" title="Instagram">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      </a>
+      <a href="#" class="social-icon" title="Facebook">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+      </a>
+      <a href="#" class="social-icon" title="X (Twitter)">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      </a>
+      <a href="#" class="social-icon" title="YouTube">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
+      </a>
+    </div>
+    <div class="topbar__right">
+      <div class="topbar__search">
+        <input type="text" placeholder="Buscar em Notícias" />
+        <button>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </button>
+      </div>
+      <a href="#" class="btn-contatos">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+        CONTATOS
+      </a>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header__inner">
+      <div class="header__logo">
+        <div class="logo-text">
+          <span class="logo-sec">SECRETARIA</span>
+          <span class="logo-edu">DA <strong>EDUCAÇÃO</strong> - SEDUC</span>
+        </div>
+        <div class="logo-divider"></div>
+        <div class="logo-gov">
+          <span class="gov-label">GOVERNO DO</span>
+          <span class="gov-state">PIAUÍ</span>
+          <span class="gov-slogan">AQUI TEM TRABALHO<br>AQUI TEM FUTURO</span>
+          <div class="gov-flag">
+            <div class="flag-stripe s1"></div>
+            <div class="flag-stripe s2"></div>
+            <div class="flag-stripe s3"></div>
+            <div class="flag-stripe s4"></div>
+          </div>
+        </div>
+      </div>
+      <nav class="header__nav">
+        <a href="#" class="nav-link active">Início</a>
+        <div class="nav-dropdown">
+          <a href="#" class="nav-link">Institucional <span class="arrow">▾</span></a>
+          <div class="dropdown-menu">
+            <a href="#">Sobre a SEDUC</a>
+            <a href="#">Estrutura Organizacional</a>
+            <a href="#">Legislação</a>
+          </div>
+        </div>
+        <a href="#" class="nav-link">Diretrizes</a>
+        <div class="nav-dropdown">
+          <a href="#" class="nav-link">Serviços <span class="arrow">▾</span></a>
+          <div class="dropdown-menu">
+            <a href="#">Matrícula Online</a>
+            <a href="#">Histórico Escolar</a>
+            <a href="#">Transferência</a>
+          </div>
+        </div>
+        <div class="nav-dropdown">
+          <a href="#" class="nav-link">Acesso rápido <span class="arrow">▾</span></a>
+          <div class="dropdown-menu">
+            <a href="#">Portal do Professor</a>
+            <a href="#">Portal do Aluno</a>
+            <a href="#">Ouvidoria</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO BANNER -->
+  <section class="hero">
+    <div class="hero__track" id="heroTrack">
+
+      <!-- SLIDE 1 -->
+      <div class="hero__slide">
+        <div class="slide__bg slide__bg--blue">
+          <div class="slide__circle circle1"></div>
+          <div class="slide__circle circle2"></div>
+        </div>
+        <div class="slide__content">
+          <div class="slide__text">
+            <p class="slide__pretitle">A PRIMEIRA EDIÇÃO DA</p>
+            <h2 class="slide__title white">Revista<br><span class="yellow">Acelera Educ</span></h2>
+            <div class="slide__badge">
+              <span class="badge__check">✔</span>
+              <span>Já está<br>disponível</span>
+            </div>
+          </div>
+          <div class="slide__image-area">
+            <div class="slide__book-mock">
+              <div class="book-cover">
+                <span class="book-title">ACELERA<br>EDUC</span>
+                <span class="book-sub">A REVOLUÇÃO<br>NA EDUCAÇÃO<br>DO PIAUÍ</span>
+              </div>
+            </div>
+          </div>
+          <div class="slide__cta">
+            <a href="#" class="cta-btn">
+              Clique AQUI
+              <span class="cta-sub">⬇ E FAÇA O <strong>DOWNLOAD</strong><br>DA VERSÃO DIGITAL!</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 2 -->
+      <div class="hero__slide">
+        <div class="slide__bg slide__bg--green">
+          <div class="slide__circle circle1"></div>
+        </div>
+        <div class="slide__content slide__content--center">
+          <div class="slide__text">
+            <p class="slide__pretitle">PROGRAMA ESTADUAL</p>
+            <h2 class="slide__title white">Escola em<br><span class="yellow">Tempo Integral</span></h2>
+            <a href="#" class="slide__link-btn">Saiba mais →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 3 -->
+      <div class="hero__slide">
+        <div class="slide__bg slide__bg--dark">
+          <div class="slide__circle circle1"></div>
+        </div>
+        <div class="slide__content slide__content--center">
+          <div class="slide__text">
+            <p class="slide__pretitle">INSCRIÇÕES ABERTAS</p>
+            <h2 class="slide__title white">Matrícula<br><span class="yellow">2026 / 2027</span></h2>
+            <a href="#" class="slide__link-btn">Faça sua matrícula →</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- CONTROLES -->
+    <button class="hero__arrow hero__arrow--prev" onclick="slideMove(-1)">&#8249;</button>
+    <button class="hero__arrow hero__arrow--next" onclick="slideMove(1)">&#8250;</button>
+    <div class="hero__dots" id="heroDots">
+      <span class="hdot active" onclick="goSlide(0)"></span>
+      <span class="hdot" onclick="goSlide(1)"></span>
+      <span class="hdot" onclick="goSlide(2)"></span>
+    </div>
+  </section>
+
+  <!-- ACESSO RÁPIDO -->
+  <section class="quick">
+    <div class="container">
+      <div class="quick__grid">
+        <a href="#" class="qcard">
+          <div class="qcard__icon">📋</div>
+          <span>Matrícula Online</span>
+        </a>
+        <a href="#" class="qcard">
+          <div class="qcard__icon">📄</div>
+          <span>Documentos</span>
+        </a>
+        <a href="#" class="qcard">
+          <div class="qcard__icon">🏫</div>
+          <span>Nossas Escolas</span>
+        </a>
+        <a href="#" class="qcard">
+          <div class="qcard__icon">📊</div>
+          <span>Editais</span>
+        </a>
+        <a href="#" class="qcard">
+          <div class="qcard__icon">👨‍🏫</div>
+          <span>Concursos</span>
+        </a>
+        <a href="#" class="qcard">
+          <div class="qcard__icon">📞</div>
+          <span>Ouvidoria</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOTÍCIAS -->
+  <main class="container main-grid">
+    <section class="news">
+      <h2 class="section-title">Últimas Notícias</h2>
+      <div class="news__grid">
+        <article class="ncard ncard--featured">
+          <div class="ncard__img ncard__img--1"></div>
+          <div class="ncard__body">
+            <span class="ntag">Ensino</span>
+            <h3>Programa de reforço escolar alcança 10 mil estudantes da rede estadual</h3>
+            <p>Iniciativa garante suporte pedagógico extraclasse para alunos em situação de vulnerabilidade educacional em todo o estado.</p>
+            <a href="#" class="nread">Leia mais →</a>
+          </div>
+        </article>
+        <div class="news__col">
+          <article class="ncard ncard--small">
+            <div class="ncard__img ncard__img--2"></div>
+            <div class="ncard__body">
+              <span class="ntag ntag--infra">Infraestrutura</span>
+              <h3>Novas escolas inauguradas no interior beneficiam comunidades rurais</h3>
+              <a href="#" class="nread">Leia mais →</a>
+            </div>
+          </article>
+          <article class="ncard ncard--small">
+            <div class="ncard__img ncard__img--3"></div>
+            <div class="ncard__body">
+              <span class="ntag ntag--cap">Capacitação</span>
+              <h3>Formação de professores recebe investimento recorde em 2026</h3>
+              <a href="#" class="nread">Leia mais →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <aside class="sidebar">
+      <div class="swidget">
+        <h3>Editais e Avisos</h3>
+        <ul>
+          <li><a href="#">📌 Edital de Matrícula 2026/2027</a></li>
+          <li><a href="#">📌 Calendário Escolar 2026</a></li>
+          <li><a href="#">📌 Processo Seletivo — Auxiliar Administrativo</a></li>
+          <li><a href="#">📌 Licitação nº 014/2026</a></li>
+          <li><a href="#">📌 Resultado — Bolsa Estudo Integral</a></li>
+        </ul>
+      </div>
+      <div class="swidget">
+        <h3>Programas</h3>
+        <ul>
+          <li><a href="#">→ Escola em Tempo Integral</a></li>
+          <li><a href="#">→ Piauí Alfabetizado</a></li>
+          <li><a href="#">→ TecnoEduc</a></li>
+          <li><a href="#">→ Bolsa Universitária</a></li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <!-- NÚMEROS -->
+  <section class="stats">
+    <div class="container stats__grid">
+      <div class="stat">
+        <strong>1.200+</strong>
+        <span>Escolas estaduais</span>
+      </div>
+      <div class="stat">
+        <strong>400 mil</strong>
+        <span>Alunos matriculados</span>
+      </div>
+      <div class="stat">
+        <strong>22 mil</strong>
+        <span>Professores ativos</span>
+      </div>
+      <div class="stat">
+        <strong>224</strong>
+        <span>Municípios atendidos</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <h4>SEDUC-PI</h4>
+        <p>Secretaria de Estado da Educação do Piauí</p>
+        <p>Av. Pedro Freitas, s/n — Bloco I<br>Teresina — PI, CEP 64018-900</p>
+      </div>
+      <div>
+        <h4>Links Úteis</h4>
+        <ul>
+          <li><a href="#">Portal Transparência</a></li>
+          <li><a href="#">Diário Oficial</a></li>
+          <li><a href="#">INEP</a></li>
+          <li><a href="#">MEC</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Serviços</h4>
+        <ul>
+          <li><a href="#">Matrícula Online</a></li>
+          <li><a href="#">Histórico Escolar</a></li>
+          <li><a href="#">Declaração de Vaga</a></li>
+          <li><a href="#">Transferência</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <p>📞 (86) 3216-0000</p>
+        <p>✉️ contato@seduc.pi.gov.br</p>
+        <p>Atendimento: Seg–Sex<br>8h às 14h</p>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>© 2026 Secretaria de Educação do Piauí — Réplica para fins educacionais</p>
+    </div>
+  </footer>
+
+  <script>
+    let current = 0;
+    const slides = document.querySelectorAll('.hero__slide');
+    const dots = document.querySelectorAll('.hdot');
+
+    function goSlide(n) {
+      slides[current].classList.remove('active');
+      dots[current].classList.remove('active');
+      current = (n + slides.length) % slides.length;
+      slides[current].classList.add('active');
+      dots[current].classList.add('active');
+    }
+
+    function slideMove(dir) { goSlide(current + dir); }
+
+    // Auto-play
+    setInterval(() => slideMove(1), 5000);
+
+    // Inicializa primeiro slide
+    slides[0].classList.add('active');
+  </script>
+</body>
+</html>
