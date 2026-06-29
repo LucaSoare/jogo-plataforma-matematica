@@ -7,4 +7,5 @@ if(move_checkpoint == false)
 	
 	muda_sprite(Spr_pyaer_die)
 	move_checkpoint = true;
+	screenshake(5);
 }
