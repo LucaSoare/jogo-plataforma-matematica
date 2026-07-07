@@ -2,6 +2,7 @@
 // https://help.yoyogames.com/hc/en-us/articles/360005277377 para obter mais informações
 
 global.maca = 0;
+global.baus_abertos = 0;
 function muda_sprite(_sprite){
 	
 	if(sprite_index != _sprite)

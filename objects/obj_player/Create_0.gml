@@ -2,7 +2,10 @@ event_inherited();
 velocidade = 5;
 gravidade = .3;
 bloqueado = false;
-pontuacao = 0;
+if (!variable_global_exists("pontuacao")) {
+    global.pontuacao = 0;
+}
+pontuacao = global.pontuacao;
 
 forca_pulo = -7;
 

@@ -1,13 +1,15 @@
 var cx = display_get_gui_width()  / 2;
 var cy = display_get_gui_height() / 2;
 
-var largura = 520;
-var altura   = 220;
+var largura = 580;
+var altura   = 300;
 
 var x1 = cx - largura / 2;
 var y1 = cy - altura  / 2;
 var x2 = cx + largura / 2;
 var y2 = cy + altura  / 2;
+
+draw_set_font(fnt_arial);
 
 // --- Overlay escuro suave -------------------------------------------------
 draw_set_alpha(0.35);
@@ -38,56 +40,72 @@ draw_rectangle(x1 + 3, y1 + 3, x2 - 3, y1 + 46, false);
 draw_set_halign(fa_center);
 draw_set_valign(fa_middle);
 
-// sombra do titulo
 draw_set_color(make_color_rgb(120, 45, 20));
-draw_text_transformed(cx + 2, y1 + 24, "DESAFIO MATEMATICO", 1, 1, 0);
-// texto do titulo
+draw_text_transformed(cx + 2, y1 + 24, "DESAFIO MATEMÁTICO", 1, 1, 0);
 draw_set_color(make_color_rgb(255, 220, 95));
-draw_text_transformed(cx, y1 + 22, "DESAFIO MATEMATICO", 1, 1, 0);
+draw_text_transformed(cx, y1 + 22, "DESAFIO MATEMÁTICO", 1, 1, 0);
 
-// --- Linha separadora -----------------------------------------------------
+// --- Linha separadora -------------------------------------------------------
 draw_set_color(make_color_rgb(91, 49, 43));
 draw_line(x1 + 16, y1 + 48, x2 - 16, y1 + 48);
 
-// --- Questao --------------------------------------------------------------
-// sombra
+// --- Questao ----------------------------------------------------------------
 draw_set_color(make_color_rgb(150, 90, 60));
-draw_text_transformed(cx + 2, cy - 22, questao_texto, 1.5, 1.5, 0);
-// texto
+draw_text_transformed(cx + 2, y1 + 92, questao_texto, 1.5, 1.5, 0);
 draw_set_color(make_color_rgb(72, 37, 35));
-draw_text_transformed(cx, cy - 24, questao_texto, 1.5, 1.5, 0);
+draw_text_transformed(cx, y1 + 90, questao_texto, 1.5, 1.5, 0);
 
-// --- Caixa de resposta ----------------------------------------------------
-var bx1 = cx - 80;
-var by1 = cy + 18;
-var bx2 = cx + 80;
-var by2 = cy + 52;
+// --- Botoes de alternativa (2x2) --------------------------------------------
+var _bw = 240;
+var _bh = 50;
+var _gap = 16;
 
-// fundo da caixa de input (marrom escuro)
-draw_set_color(make_color_rgb(91, 49, 43));
-draw_roundrect(bx1 - 2, by1 - 2, bx2 + 2, by2 + 2, false);
-// interior bege claro
-draw_set_color(make_color_rgb(245, 225, 185));
-draw_roundrect(bx1, by1, bx2, by2, false);
+var _bx_esq = cx - _bw - (_gap / 2);
+var _bx_dir = cx + (_gap / 2);
+var _by_top = cy - 10;
+var _by_bot = cy + _bh + _gap - 10;
 
-// cursor piscante
-var _cursor = (current_time mod 700 < 350) ? "|" : "";
-draw_set_color(make_color_rgb(91, 49, 43));
-draw_text_transformed(cx, by1 + 6, keyboard_string + _cursor, 1.1, 1.1, 0);
+var _pos_x = [_bx_esq, _bx_dir, _bx_esq, _bx_dir];
+var _pos_y = [_by_top, _by_top, _by_bot, _by_bot];
+var _letras = ["A", "B", "C", "D"];
 
-// --- Feedback (errado) ----------------------------------------------------
+for (var _i = 0; _i < 4; _i++) {
+    var _bx = _pos_x[_i];
+    var _by = _pos_y[_i];
+    var _hover = (_i == opcao_hover);
+
+    if (_hover) {
+        draw_set_color(make_color_rgb(80, 40, 20));
+        draw_set_alpha(0.35);
+        draw_roundrect(_bx + 4, _by + 4, _bx + _bw + 4, _by + _bh + 4, false);
+        draw_set_alpha(1);
+        draw_set_color(make_color_rgb(230, 110, 50));
+    } else {
+        draw_set_color(make_color_rgb(160, 72, 32));
+    }
+    draw_roundrect(_bx, _by, _bx + _bw, _by + _bh, false);
+    draw_set_color(make_color_rgb(91, 49, 43));
+    draw_roundrect(_bx, _by, _bx + _bw, _by + _bh, true);
+
+    var _texto_btn = _letras[_i] + ")  " + string(alternativas[_i]);
+    draw_set_color(_hover ? c_white : make_color_rgb(245, 230, 210));
+    draw_text_transformed(_bx + _bw / 2, _by + _bh / 2, _texto_btn, 1.1, 1.1, 0);
+}
+
+// --- Feedback (errado) ------------------------------------------------------
 if (feedback_timer > 0) {
     feedback_timer--;
     draw_set_color(make_color_rgb(180, 55, 40));
-    draw_text_transformed(cx, by2 + 16, "Resposta errada! Tente novamente.", 0.9, 0.9, 0);
+    draw_text_transformed(cx, _by_bot + _bh + 20, "Resposta errada! Tente novamente.", 0.9, 0.9, 0);
 }
 
-// --- Instrucao inferior ---------------------------------------------------
+// --- Instrucao inferior -------------------------------------------------------
 draw_set_color(make_color_rgb(130, 80, 60));
-draw_text_transformed(cx, y2 - 18, "ENTER = confirmar     ESC = cancelar", 0.8, 0.8, 0);
+draw_text_transformed(cx, y2 - 16, "1-4 ou clique para responder     ESC = cancelar", 0.8, 0.8, 0);
 
 // --- Reset de estados -----------------------------------------------------
 draw_set_halign(fa_left);
 draw_set_valign(fa_top);
 draw_set_color(c_white);
 draw_set_alpha(1);
+draw_set_font(-1);

@@ -11,6 +11,8 @@ if (!aberto && instance_exists(obj_player)) {
             _q.bau_ref = id;
             _q.questao_texto = questao_texto;
             _q.questao_resposta = questao_resposta;
+            _q.alternativas = alternativas;
+            _q.alternativa_correta = alternativa_correta;
         }
     }
 }
